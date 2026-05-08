@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Roboto", "Helvetica Neue", sans-serif;
+  
+  /* New UI Palette */
+  --color-brand-bg: #fdf9f1;
+  --color-brand-card: #fdfaf5;
+  --color-brand-border: #e8dfcf;
+  --color-brand-text: #1f2937;
+  --color-brand-blue: #4b8fb3;
+  --color-brand-red: #d95b4f;
+  
+  /* Dark Mode Palette */
+  --color-dark-bg: #111827;
+  --color-dark-card: #1f2937;
+  --color-dark-border: #374151;
+  --color-dark-text: #f9fafb;
+}
+
+@layer base {
+  body {
+    @apply antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .card-container {
+    @apply bg-brand-card text-brand-text border border-brand-border rounded-xl shadow-sm;
+  }
+  
+  .dark .card-container {
+    @apply bg-dark-card text-dark-text border-dark-border shadow-md;
+  }
+}
